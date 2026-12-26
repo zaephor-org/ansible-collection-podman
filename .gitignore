@@ -1,0 +1,24 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Tool environments and caches
+# ansible-lint and ansible-compat stage the collection under .ansible/
+.ansible/
+.nox/
+.tox/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+# antsibull-changelog plugin discovery cache
+changelogs/.plugin-cache.yaml
+
+# Build and install output
+*.tar.gz
+collections/
+dist/
+install-root/
+
+# ansible-test results
+tests/output/
