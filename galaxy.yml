@@ -1,0 +1,47 @@
+---
+namespace: zaephor
+name: podman
+version: 0.1.0
+readme: README.md
+authors:
+  - zaephor-org
+description: Ansible content for managing Podman on hosts.
+license:
+  - MIT
+license_file: LICENSE
+tags:
+  - podman
+  - containers
+  - linux
+repository: https://github.com/zaephor-org/ansible-collection-podman
+homepage: https://github.com/zaephor-org/ansible-collection-podman
+issues: https://github.com/zaephor-org/ansible-collection-podman/issues
+# Development-only content and local build output stay out of the built
+# artifact (see AGENTS.md).
+build_ignore:
+  - .github
+  - .ansible
+  - .ansible-lint
+  - .editorconfig
+  - .gitignore
+  - .pre-commit-config.yaml
+  - .pytest_cache
+  - .ruff_cache
+  - .nox
+  - .tox
+  - .venv
+  - .yamllint
+  - __pycache__
+  - AGENTS.md
+  - SECURITY.md
+  - changelogs/.plugin-cache.yaml
+  - collections
+  - dist
+  - docs
+  - install-root
+  - requirements.txt
+  - ruff.toml
+  - tests
+  - venv
+# Empty: a dependency is added only when a concrete need justifies it.
+dependencies: {}
