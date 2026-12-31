@@ -241,3 +241,28 @@ jobs:
           ansible-galaxy collection list --format json |
             jq -e --arg expected "${expected}" \
               '[.[] | .["zaephor.podman"]?.version] | any(. == $expected)'
+
+  # Single merge gate: the repository owner can make this the one required
+  # check after merge. It always runs, so a failed, skipped or cancelled
+  # covered job is reported here instead of vanishing from the run.
+  gate:
+    name: Gate
+    needs:
+      - lint
+      - unit
+      - sanity
+      - molecule
+      - integration
+      - build
+      - install-smoke
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # toJson(needs) arrives via env: so job output text can never break the
+      # shell quoting. jq --exit-status makes the step fail unless every
+      # covered job's result is exactly "success" (skipped/cancelled fail too).
+      - name: Fail unless every covered job succeeded
+        env:
+          NEEDS_JSON: ${{ toJson(needs) }}
+        run: jq --exit-status 'to_entries | all(.value.result == "success")' <<< "$NEEDS_JSON"
